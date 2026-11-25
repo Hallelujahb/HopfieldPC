@@ -9,7 +9,7 @@ import pytest
 import jax
 import jax.numpy as jnp
 
-from benchmarks.beta_sweep import (
+from fabricpc.hopfield.benchmarks.beta_sweep import (
 
 
     evaluate_beta_retrieval,
@@ -17,7 +17,7 @@ from benchmarks.beta_sweep import (
     run_beta_sweep,
     validate_beta_sweep_config,
 )
-from hopfieldpc.diagnostics import (
+from fabricpc.hopfield.src.hopfieldpc.diagnostics import (
     attention_entropy,
     max_attention_weight,
     retrieval_distance,
@@ -140,7 +140,7 @@ def test_identical_data_used_for_every_beta(monkeypatch: pytest.MonkeyPatch) -> 
             normalize=normalize,
         )
 
-    monkeypatch.setattr("benchmarks.beta_sweep.evaluate_beta_retrieval", mock_evaluate)
+    monkeypatch.setattr("fabricpc.hopfield.benchmarks.beta_sweep.evaluate_beta_retrieval", mock_evaluate)
 
     config: dict[str, Any] = {
         "seed": 7,

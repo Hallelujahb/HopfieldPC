@@ -10,7 +10,7 @@ import jax.numpy as jnp
 
 jax.config.update("jax_enable_x64", True)
 
-from hopfieldpc import (
+from fabricpc.hopfield.src.hopfieldpc import (
 
 
     HopfieldMemory,

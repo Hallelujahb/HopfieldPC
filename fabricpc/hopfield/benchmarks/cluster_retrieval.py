@@ -2,7 +2,7 @@
 
 Run from the repository root as a module:
 
-    python -m benchmarks.cluster_retrieval --config configs/cluster_retrieval.yaml
+    python -m fabricpc.hopfield.benchmarks.cluster_retrieval --config fabricpc/hopfield/configs/cluster_retrieval.yaml
 """
 
 from __future__ import annotations
@@ -19,16 +19,18 @@ import jax
 import jax.numpy as jnp
 import yaml
 
-from benchmarks.validation import validate_beta_values
-from hopfieldpc.api import validate_beta
-from hopfieldpc.diagnostics import (
+from fabricpc.hopfield import (
     argmax_memory_index,
     attention_entropy,
+    hopfield_retrieve,
     max_attention_weight,
+    multi_step_retrieve,
     retrieval_distance,
+    validate_beta,
 )
-from hopfieldpc.functional import hopfield_retrieve, multi_step_retrieve
+from fabricpc.hopfield.benchmarks.validation import validate_beta_values
 
+_CONFIG_DIR = Path(__file__).resolve().parents[1] / "configs"
 DEFAULT_BETAS = [0.05, 0.1, 0.5, 1.0, 2.0, 5.0, 10.0, 20.0, 50.0]
 
 # Regime classification thresholds (see classify_retrieval_regime).
@@ -1263,7 +1265,7 @@ def main() -> None:
     parser.add_argument(
         "--config",
         type=Path,
-        default=Path("configs/cluster_retrieval.yaml"),
+        default=_CONFIG_DIR / "cluster_retrieval.yaml",
         help="Path to YAML configuration file.",
     )
     parser.add_argument(

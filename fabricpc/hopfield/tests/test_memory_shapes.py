@@ -2,7 +2,7 @@ import pytest
 import jax
 import jax.numpy as jnp
 
-from hopfieldpc import (
+from fabricpc.hopfield.src.hopfieldpc import (
 
 
     HopfieldMemory,

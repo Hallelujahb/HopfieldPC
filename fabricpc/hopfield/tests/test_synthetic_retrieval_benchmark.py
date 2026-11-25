@@ -6,8 +6,8 @@ from pathlib import Path
 import jax
 import jax.numpy as jnp
 
-from benchmarks.synthetic_retrieval import run_benchmark
-from hopfieldpc.diagnostics import (
+from fabricpc.hopfield.benchmarks.synthetic_retrieval import run_benchmark
+from fabricpc.hopfield.src.hopfieldpc.diagnostics import (
 
 
     attention_entropy,

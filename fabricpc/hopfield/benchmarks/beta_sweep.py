@@ -14,19 +14,20 @@ import jax
 import jax.numpy as jnp
 import yaml
 
-from benchmarks.synthetic_retrieval import (
+from fabricpc.hopfield.benchmarks.synthetic_retrieval import (
     generate_memory,
     generate_noisy_queries,
     reset_synthetic_seed,
 )
-from benchmarks.validation import validate_beta_values
-from hopfieldpc.diagnostics import (
+from fabricpc.hopfield.benchmarks.validation import validate_beta_values
+from fabricpc.hopfield import (
     attention_entropy,
     max_attention_weight,
+    multi_step_retrieve,
     retrieval_distance,
 )
-from hopfieldpc.functional import multi_step_retrieve
 
+_CONFIG_DIR = Path(__file__).resolve().parents[1] / "configs"
 DEFAULT_BETAS = [0.1, 0.5, 1.0, 2.0, 5.0, 10.0]
 
 
@@ -469,7 +470,7 @@ def main() -> None:
     parser.add_argument(
         "--config",
         type=Path,
-        default=Path("configs/beta_sweep.yaml"),
+        default=_CONFIG_DIR / "beta_sweep.yaml",
         help="Path to YAML configuration file.",
     )
     parser.add_argument(

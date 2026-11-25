@@ -15,7 +15,7 @@ def validate_beta_values(beta_values: Any) -> list[float]:
     """Validate a non-empty list of beta values.
 
     Each element is checked with the shared scalar validator
-    ``hopfieldpc.api.validate_beta`` (finite, positive, non-boolean real).
+    ``fabricpc.hopfield.validate_beta`` (finite, positive, non-boolean real).
     """
     if not isinstance(beta_values, list) or len(beta_values) == 0:
         raise ValueError("beta_values must be a non-empty list of positive floats.")

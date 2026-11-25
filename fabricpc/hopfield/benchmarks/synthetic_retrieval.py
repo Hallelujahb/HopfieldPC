@@ -17,16 +17,17 @@ import jax
 import jax.numpy as jnp
 import yaml
 
-from hopfieldpc.diagnostics import (
+from fabricpc.hopfield import (
     attention_entropy,
+    hopfield_energy,
+    multi_step_retrieve,
     retrieval_distance,
     topk_mass,
     topk_recall,
 )
-from hopfieldpc.energy import hopfield_energy
-from hopfieldpc.functional import multi_step_retrieve
 
 
+_CONFIG_DIR = Path(__file__).resolve().parents[1] / "configs"
 _key = jax.random.PRNGKey(42)
 
 def reset_synthetic_seed(seed: int) -> None:
@@ -253,7 +254,7 @@ def main() -> None:
     parser.add_argument(
         "--config",
         type=Path,
-        default=Path("configs/synthetic_retrieval.yaml"),
+        default=_CONFIG_DIR / "synthetic_retrieval.yaml",
         help="Path to YAML config file."
     )
     parser.add_argument(

@@ -15,7 +15,7 @@ import pytest
 import jax
 import jax.numpy as jnp
 
-from benchmarks.cluster_retrieval import (
+from fabricpc.hopfield.benchmarks.cluster_retrieval import (
 
 
     classify_retrieval_regime,
@@ -36,7 +36,7 @@ from benchmarks.cluster_retrieval import (
     sample_perturbations,
     validate_cluster_config,
 )
-from hopfieldpc.functional import multi_step_retrieve
+from fabricpc.hopfield.src.hopfieldpc.functional import multi_step_retrieve
 
 
 
@@ -1148,7 +1148,7 @@ def test_seed_validation_rejects_duplicates_before_execution(
         pytest.fail("An experiment ran before duplicate seeds were rejected.")
 
     monkeypatch.setattr(
-        "benchmarks.cluster_retrieval.run_single_seed_experiment",
+        "fabricpc.hopfield.benchmarks.cluster_retrieval.run_single_seed_experiment",
         unexpected_run,
     )
     output_dir = tmp_path / "reports"

@@ -2,7 +2,7 @@ import pytest
 import jax
 import jax.numpy as jnp
 
-from hopfieldpc import HopfieldMemory, HopfieldShapeError
+from fabricpc.hopfield.src.hopfieldpc import HopfieldMemory, HopfieldShapeError
 
 
 _TEST_KEY = jax.random.PRNGKey(42)

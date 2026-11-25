@@ -17,8 +17,8 @@ Pipeline
 
 Run
 ---
-    python -m benchmarks.mnist_prototype_retrieval
-    python -m benchmarks.mnist_prototype_retrieval --beta 5.0 --noise 0.3 --num-samples 500
+    python -m fabricpc.hopfield.benchmarks.mnist_prototype_retrieval
+    python -m fabricpc.hopfield.benchmarks.mnist_prototype_retrieval --beta 5.0 --noise 0.3 --num-samples 500
 """
 
 from __future__ import annotations

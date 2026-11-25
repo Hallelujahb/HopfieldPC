@@ -4,8 +4,8 @@ import pytest
 import jax
 import jax.numpy as jnp
 
-from hopfieldpc import HopfieldMemory
-from hopfieldpc.diagnostics import (
+from fabricpc.hopfield.src.hopfieldpc import HopfieldMemory
+from fabricpc.hopfield.src.hopfieldpc.diagnostics import (
 
 
     argmax_memory_index,

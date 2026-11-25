@@ -14,7 +14,7 @@ import jax.numpy as jnp
 
 jax.config.update("jax_enable_x64", True)
 
-from hopfieldpc import hopfield_energy, hopfield_retrieve, multi_step_retrieve
+from fabricpc.hopfield.src.hopfieldpc import hopfield_energy, hopfield_retrieve, multi_step_retrieve
 
 
 

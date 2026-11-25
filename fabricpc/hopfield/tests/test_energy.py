@@ -6,7 +6,7 @@ import pytest
 import jax
 import jax.numpy as jnp
 
-from hopfieldpc import HopfieldShapeError, hopfield_energy
+from fabricpc.hopfield.src.hopfieldpc import HopfieldShapeError, hopfield_energy
 
 
 

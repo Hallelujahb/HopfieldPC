@@ -1,7 +1,7 @@
 import jax
 import jax.numpy as jnp
 
-from hopfieldpc import HopfieldMemory, hopfield_retrieve
+from fabricpc.hopfield.src.hopfieldpc import HopfieldMemory, hopfield_retrieve
 
 
 

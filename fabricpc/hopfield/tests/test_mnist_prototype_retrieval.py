@@ -10,8 +10,8 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-import benchmarks.mnist_baseline as mb
-from benchmarks.mnist_baseline import (
+import fabricpc.hopfield.benchmarks.mnist_baseline as mb
+from fabricpc.hopfield.benchmarks.mnist_baseline import (
     MnistEncoder,
     ClassifierHead,
     MnistNet,
@@ -25,7 +25,7 @@ from benchmarks.mnist_baseline import (
     measure_cost,
     robust_auc,
 )
-from benchmarks.mnist_prototype_retrieval import (
+from fabricpc.hopfield.benchmarks.mnist_prototype_retrieval import (
     HopfieldBridge,
     PixelHopfieldNet,
     build_hopfield_net,
